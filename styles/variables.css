@@ -2,3 +2,24 @@
   Переменные для вашего проекта
   и их переопределение под различные устройства
 */
+
+:root {
+  /* Основные цвета (Темная тема) */
+  --bg-color: #000028;
+  --text-color: #f1b2ce;
+  --accent-color: #ff0070;
+  --title-color: #db00ff;
+  --header-bg-image: url('./images/background-dark.png'); 
+  /* Цвета для карточек и кнопок */
+  --title-decor-bg: #ff0070;
+  --title-decor-text: #000028;
+  --button-border-hover: rgba(255, 0, 112, 0.4);
+  --button-text-color: #ff0070;
+  
+  /* Шрифты и отступы */
+  --font-family: 'IBM Plex Mono', monospace;
+  --gap-main: 20px;
+  --gap-large: 40px;
+  --gap-small: 10px;
+  --border-thickness: 1px;
+}

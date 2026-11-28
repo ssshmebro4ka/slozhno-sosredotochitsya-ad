@@ -1,16 +1,43 @@
-/*
-  Специально для светлой темы при наличии класса.
-  Здесь окажутся стили, которые нужно переопределить принудительно,
-  переключая тему
-*/
-
 :root.theme-light {
-  /* сохраните этот селектор в приведённом виде.
-    Так стили написанные ниже будут иметь больший вес,
-    чем стили в медиазапросе предпочтений пользователя
-  */
+  --bg-color: #fff1f7;
+  --text-color: #353430;
+  --accent-color: #ff8dcb;
+  --title-color: #ffc2e6;
+  --header-bg-image: url('./images/background-light.png');
+  --title-decor-bg: #ff8dcb;
+  --title-decor-text: #353430;
+  --button-border-hover: rgba(50, 49, 45, 0.4);
+  --button-text-color: #353430;
 }
 
 .theme-light .page {
-  /* Вам также нужно будет написать ряд подобных селекторов */
+  /* Можно добавить уникальные стили для страницы, если нужно */
+}
+
+.theme-light .header__rec {
+  display: none;
+}
+
+/* Автоматическое переключение через prefers-color-scheme */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: #fff1f7;
+    --text-color: #353430;
+    --accent-color: #ff8dcb;
+    --title-color: #ffc2e6;
+    --header-bg-image: url('./images/background-light.png');
+    --title-decor-bg: #ff8dcb;
+    --title-decor-text: #353430;
+    --button-border-hover: rgba(50, 49, 45, 0.4);
+    --button-text-color: #353430;
+  }
+
+  .theme-dark .header__rec {
+    display: flex; /* Если принудительно включена темная тема, REC показываем */
+  }
+
+  .theme-light .header__rec,
+  .header__rec {
+    display: none;
+  }
 }

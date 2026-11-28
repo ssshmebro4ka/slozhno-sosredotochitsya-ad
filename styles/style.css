@@ -1,5 +1,338 @@
 /* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  background-image: var(--header-bg-image);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--text-color);
+  min-block-size: 100vh;
+}
+
+/* Декоративные уголки */
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  border: var(--border-thickness) solid var(--accent-color);
+  z-index: 1; /* Чтобы уголки были поверх фона */
+}
+
+.decorated-zone::before {
+  inset-block-start: 20px;
+  inset-inline-start: 20px;
+  border-block-end: none;
+  border-inline-end: none;
+}
+
+.decorated-zone::after {
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  border-block-start: none;
+  border-inline-start: none;
+}
+
+/* Надпись REC */
+.header__rec {
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-end: 48px;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  font-size: 18px;
+  line-height: 25px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1;
+}
+
+.header__rec::after {
+  content: '';
+  display: inline-block;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 4px 2px var(--accent-color);
+}
+
+/* ШАПКА */
+.header {
+  block-size: 100vh;
+  min-block-size: 668px;
+  display: grid;
+  /* Сетка для мобилки: 1fr (верх) - auto (заголовок) - auto (подзаголовок) - 1fr (низ) */
+  grid-template-rows: 1fr auto auto 1fr;
+  padding: 20px;
+  align-items: center;
+}
+
+.header__theme-menu {
+  justify-self: end;
+  align-self: start;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header__theme-menu-button {
+  background: transparent;
+  border: none;
+  color: var(--button-text-color);
+  padding: 5px 13px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1.3;
+  text-transform: lowercase;
+  transition: outline 0.2s;
+}
+
+.header__theme-menu-button:hover {
+  outline: 1px solid var(--button-border-hover);
+}
+
+.header__theme-menu-button:focus-visible {
+  outline: none;
+  border-block-end: 1px solid var(--button-text-color);
+}
+
+.header__theme-menu-button_active {
+  border: 1px solid var(--button-text-color);
+  pointer-events: none;
+}
+
+.header__title {
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  color: var(--title-color);
+  text-shadow: 4px 4px 0 var(--accent-color);
+  line-height: 0.825;
+  font-weight: bold;
+}
+
+.header__subtitle {
+  font-weight: bold;
+  justify-self: start;
+}
+
+/* Общие стили для заголовков с фоном */
+.title-decor {
+  background-color: var(--title-decor-bg);
+  color: var(--title-decor-text);
+  display: block;
+  width: fit-content;
+  line-height: 1.4;
+}
+
+/* ОСНОВНОЙ КОНТЕНТ */
+.main {
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-large);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-main);
+}
+
+.section__title {
+  font-size: 18px;
+  color: var(--text-color);
+  background-color: transparent;
+  line-height: 1.3;
+}
+
+.section__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-main);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-small);
+}
+
+.card__title {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.card__subtitle {
+  font-size: 18px;
+  background-color: transparent;
+  color: var(--title-decor-bg);
+  margin-block-end: var(--gap-small);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card__text {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+/* Ссылки */
+a {
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--accent-color);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 1px solid var(--text-color);
+  text-decoration: none;
+}
+
+/* Галерея */
+.gallery {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+
+.gallery__item {
+  overflow: hidden; /* Чтобы картинки не вылезали */
+}
+
+.gallery__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Подвал */
+.footer {
+  block-size: 100vh;
+  min-block-size: 668px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer__title {
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  color: var(--title-color);
+  text-shadow: 4px 4px 0 var(--accent-color);
+  font-weight: bold;
+}
+
+/* МЕДИАЗАПРОСЫ*/
+
+/* Планшет от 768px */
+@media (width >= 768px) {
+  .header {
+    grid-template-rows: 1fr auto 1fr;
+    padding: 20px;
+  }
+  
+  .header__theme-menu-list {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+  
+  .header__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+    margin-inline-start: -20px; /* Выравнивание по левому краю экрана */
+  }
+  
+  .header__subtitle {
+    justify-self: end;
+    max-inline-size: 50%;
+  }
+  
+  .main {
+    padding: 60px 20px;
+  }
+  
+  /* Секции становятся сеткой: заголовок слева, контент справа */
+  .section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start; /*выравнивание по верхнему краю */
+  }
+  
+  /* заголовок занимает левую колонку */
+  .section_distractions .section__title {
+    grid-column: 1;
+  }
+  
+  .section__content {
+    grid-column: 2;
+  }
+  
+  .section_distractions .section__content_grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap-main);
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .gallery__item:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .gallery__item:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .gallery__item:nth-child(3) { grid-column: 1; grid-row: 2; }
+  .gallery__item:nth-child(4) { grid-column: 2; grid-row: 2; }
+  .gallery__item:nth-child(5) { grid-column: 1 / 3; grid-row: 3; }
+  
+  .footer__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+}
+
+/* Десктоп от 1024px */
+@media (width >= 1024px) {
+  .header__theme-menu {
+    justify-self: center;
+  }
+  
+  /* На десктопе сетка секций 1fr 2fr */
+  .section {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  /* В секции "Что снижает" карточки выстраиваются в ряд из 3 колонок */
+  .section_distractions .section__content_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-column: 2;
+  }
+  
+  /* Галерея перестраивается */
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .gallery__item:nth-child(1) { grid-column: 1 / 2; grid-row: 1 / 3; }
+  .gallery__item:nth-child(2) { grid-column: 2 / 3; grid-row: 1 / 2; }
+  .gallery__item:nth-child(3) { grid-column: 3 / 4; grid-row: 1 / 2; }
+  .gallery__item:nth-child(4) { grid-column: 2 / 3; grid-row: 2 / 3; }
+  .gallery__item:nth-child(5) { grid-column: 3 / 4; grid-row: 2 / 4; }
 }
