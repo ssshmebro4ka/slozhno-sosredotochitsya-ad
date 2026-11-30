@@ -1,43 +1,32 @@
+/* Светлая тема. Переменные пишем два раза:
+   1) по классу (кнопка «День»), 2) по настройке системы (кнопка «Авто»). */
+
 :root.theme-light {
-  --bg-color: #fff1f7;
-  --text-color: #353430;
+  --bg-color: #fff1f7; /* ПРОВЕРИТЬ цвета по макету */
+  --text-color: #1a1a1a;
   --accent-color: #ff8dcb;
-  --title-color: #ffc2e6;
-  --header-bg-image: url('./images/background-light.png');
-  --title-decor-bg: #ff8dcb;
-  --title-decor-text: #353430;
-  --button-border-hover: rgba(50, 49, 45, 0.4);
-  --button-text-color: #353430;
+  --title-color: #ffc2e2; /* ПРОВЕРИТЬ */
+  --corner-color: #1a1a1a;
+  --section-title-color: #1a1a1a;
+  --decor-bg-color: #ff8dcb;
+  --decor-text-color: #1a1a1a;
+  --hover-border-color: rgba(26, 26, 26, 0.5);
+  --page-bg-image: url(../images/cover-image-light.png);
+  --rec-display: none; /* в светлой теме REC нет */
 }
 
-.theme-light .page {
-  /* Можно добавить уникальные стили для страницы, если нужно */
-}
-
-.theme-light .header__rec {
-  display: none;
-}
-
-/* Автоматическое переключение через prefers-color-scheme */
 @media (prefers-color-scheme: light) {
   :root {
     --bg-color: #fff1f7;
-    --text-color: #353430;
+    --text-color: #1a1a1a;
     --accent-color: #ff8dcb;
-    --title-color: #ffc2e6;
-    --header-bg-image: url('./images/background-light.png');
-    --title-decor-bg: #ff8dcb;
-    --title-decor-text: #353430;
-    --button-border-hover: rgba(50, 49, 45, 0.4);
-    --button-text-color: #353430;
-  }
-
-  .theme-dark .header__rec {
-    display: flex; /* Если принудительно включена темная тема, REC показываем */
-  }
-
-  .theme-light .header__rec,
-  .header__rec {
-    display: none;
+    --title-color: #ffc2e2; /* ПРОВЕРИТЬ */
+  --corner-color: #1a1a1a;
+  --section-title-color: #1a1a1a;
+    --decor-bg-color: #ff8dcb;
+    --decor-text-color: #1a1a1a;
+    --hover-border-color: rgba(26, 26, 26, 0.5);
+    --page-bg-image: url(../images/cover-image-light.png);
+    --rec-display: none;
   }
 }

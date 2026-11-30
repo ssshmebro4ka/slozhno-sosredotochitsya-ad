@@ -1,15 +1,16 @@
+/* Тёмная тема принудительно (кнопка «Неон»).
+   Дублируем только те переменные, что отличаются в светлой теме. */
+
 :root.theme-dark {
   --bg-color: #000028;
   --text-color: #f1b2ce;
   --accent-color: #ff0070;
   --title-color: #db00ff;
-  --header-bg-image: url('./images/background-dark.png');
-  --title-decor-bg: #ff0070;
-  --title-decor-text: #000028;
-  --button-border-hover: rgba(255, 0, 112, 0.4);
-  --button-text-color: #ff0070;
-}
-
-.theme-dark .header__rec {
-  display: flex;
+  --corner-color: #ff0070;
+  --section-title-color: #ff0070;
+  --decor-bg-color: #ff0070;
+  --decor-text-color: #000028;
+  --hover-border-color: rgba(255, 158, 230, 0.5);
+  --page-bg-image: url(../images/cover-image-dark.png);
+  --rec-display: block;
 }

@@ -1,25 +1,70 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
-
+/* тёмная тема */
 :root {
-  /* Основные цвета (Темная тема) */
   --bg-color: #000028;
   --text-color: #f1b2ce;
   --accent-color: #ff0070;
   --title-color: #db00ff;
-  --header-bg-image: url('./images/background-dark.png'); 
-  /* Цвета для карточек и кнопок */
-  --title-decor-bg: #ff0070;
-  --title-decor-text: #000028;
-  --button-border-hover: rgba(255, 0, 112, 0.4);
-  --button-text-color: #ff0070;
-  
-  /* Шрифты и отступы */
-  --font-family: 'IBM Plex Mono', monospace;
-  --gap-main: 20px;
+  --corner-color: #ff0070;
+  --section-title-color: #ff0070;
+  --decor-bg-color: #ff0070;
+  --decor-text-color: #000028;
+  --hover-border-color: rgba(255, 158, 230, 0.5);
+  --header-min-height: 668px;
+  --page-bg-image: url(../images/cover-image-dark.png);
+  --rec-display: block;
+  --font-family: 'IBM Plex mono', monospace;
+  --font-size-text: 1.125rem;
+  --font-size-title: 1.125rem;
+  --line-height: 1.3;
+  --gap-small: 8px;
+  --gap-medium: 20px;
   --gap-large: 40px;
-  --gap-small: 10px;
-  --border-thickness: 1px;
+  --page-padding: 10px;
+}
+
+/* планшет */
+@media (min-width: 768px) {
+  :root {
+    --page-padding: 20px;
+    --header-min-height: 1024px;
+  }
+}
+
+/* десктоп */
+@media (min-width: 1024px) {
+  :root {
+    --header-min-height: 768px;
+  }
+}
+
+/* светлая тема */
+:root.theme-light {
+  --bg-color: #fff1f7;
+  --text-color: #1a1a1a;
+  --accent-color: #ff8dcb;
+  --title-color: #ffc2e2;
+  --corner-color: #1a1a1a;
+  --section-title-color: #1a1a1a;
+  --decor-bg-color: #ff8dcb;
+  --decor-text-color: #1a1a1a;
+  --hover-border-color: rgba(26, 26, 26, 0.5);
+  --page-bg-image: url(../images/cover-image-light.png);
+  --rec-display: none;
+}
+
+/* авто тема */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-color: #fff1f7;
+    --text-color: #1a1a1a;
+    --accent-color: #ff8dcb;
+    --title-color: #ffc2e2;
+    --corner-color: #1a1a1a;
+    --section-title-color: #1a1a1a;
+    --decor-bg-color: #ff8dcb;
+    --decor-text-color: #1a1a1a;
+    --hover-border-color: rgba(26, 26, 26, 0.5);
+    --page-bg-image: url(../images/cover-image-light.png);
+    --rec-display: none;
+  }
 }
